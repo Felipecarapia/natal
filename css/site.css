@@ -842,3 +842,18 @@ h2 em, .manifesto__frase em { font-family: var(--marca); font-weight: 400; lette
   .fila__item--pe .foto { width: 284px; }
   .fila__item--quadrada .foto { width: 500px; }
 }
+
+/* "Para quem é": a foto inteira (4:3) em cima e o texto embaixo, sem cortar ninguém */
+.ficha { height: auto !important; display: flex; flex-direction: column; background: var(--superficie); overflow: hidden; }
+.ficha__foto { aspect-ratio: 4 / 3; border-radius: 26px 26px 0 0; }
+.ficha__texto { padding: 22px 24px 26px; flex: 1; }
+.ficha__foto > img { transition: transform var(--t2) var(--entra); }
+@media (hover: hover) { .ficha:hover .ficha__foto > img { transform: scale(1.03); } }
+
+/* fila no celular: as fotos deitadas aparecem inteiras */
+@media (max-width: 760px) {
+  .fila__item .foto { height: 230px; }
+  .fila__item--deitada .foto { width: 307px; }
+  .fila__item--pe .foto { width: 130px; }
+  .fila__item--quadrada .foto { width: 230px; }
+}
